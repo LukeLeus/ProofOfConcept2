@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContentKit — Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ---- Widget drag & drop ---- */
+    .widget {
+      position: relative;
+    }
+
+    .widget-handle {
+      position: absolute;
+      top: 4px;
+      right: 0;
+      font-size: 18px;
+      color: var(--border);
+      cursor: grab;
+      padding: 4px 8px;
+      line-height: 1;
+      user-select: none;
+      transition: color 0.15s;
+    }
+
+    .widget-handle:hover {
+      color: var(--text-muted);
+    }
+
+    .widget.drag-over {
+      opacity: 0.5;
+    }
+
+    .widget.dragging {
+      opacity: 0.3;
+    }
+
+    /* ---- Project kaarten ---- */
+    .project-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .project-card:hover {
+      background: var(--border);
+    }
+
+    .project-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .project-status {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ---- Toevoegen knop ---- */
+    .add-btn-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+      margin-bottom: 40px;
+    }
+
+    /* ---- Divider ---- */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 32px 0;
+    }
+
+    /* ---- To-do sectie titel ---- */
+    .todo-section-title {
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body data-page="home">
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo" style="text-decoration:none; color:var(--accent);">Dashboard</a>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Projecten</div>
+        <a href="pages/project-libema.html" class="sidebar-item" data-target="project-libema">Libéma open</a>
+        <a href="pages/project.html" class="sidebar-item" data-target="project-zlm">ZLM Tour</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label tools">Tools</div>
+        <a href="pages/inspiratie.html" class="sidebar-item" data-target="inspiratie">Inspiratie</a>
+        <a href="pages/trendwatcher.html" class="sidebar-item" data-target="trendwatcher">Trendwatcher</a>
+        <a href="pages/analyse.html" class="sidebar-item" data-target="analyse">Analyse</a>
+        <a href="pages/test-doelgroep/index.html" class="sidebar-item" data-target="test-doelgroep">Test doelgroep</a>
+        <a href="pages/kennis-hub.html" class="sidebar-item" data-target="kennis-hub">Kennis hub</a>
+        <a href="pages/todos.html" class="sidebar-item" data-target="todos">To do's</a>
+      </div>
+      <div class="sidebar-section" style="margin-top:auto;">
+        <a href="pages/profiel.html" class="sidebar-item" data-target="profiel">Profiel</a>
+      </div>
+    </aside>
+
+    <!-- Hoofdinhoud -->
+    <main class="main">
+
+      <!-- Welkomstbericht -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px;">
+        <h1 class="page-title" id="welkom-titel">Welkom!</h1>
+        <button onclick="uitloggen()"
+          style="background:none; border:1.5px solid var(--border); border-radius:8px; padding:6px 14px; font-family:'DM Sans',sans-serif; font-size:13px; color:var(--text-muted); cursor:pointer; margin-top:4px;">Uitloggen</button>
+      </div>
+      <p class="page-subtitle">Hier zijn jouw actieve projecten:</p>
+
+      <!-- Projecten widget -->
+      <div class="widget" id="widget-projecten" data-widget="projecten">
+        <div class="widget-handle" title="Verslepen">⠿</div>
+
+        <!-- Projectenlijst -->
+        <!-- Project: Libéma open -->
+        <a href="pages/project-libema.html" class="project-card">
+          <div>
+            <div class="project-name">Libéma open</div>
+            <div class="project-status">Status: Actief</div>
+          </div>
+          <span class="fase-badge fase-1">Huidige fase: 1</span>
+        </a>
+
+        <!-- Project: ZLM Tour -->
+        <a href="pages/project.html" class="project-card">
+          <div>
+            <div class="project-name">ZLM Tour</div>
+            <div class="project-status">Status: Actief</div>
+          </div>
+          <span class="fase-badge fase-2">Huidige fase: 2</span>
+        </a>
+
+
+        </section>
+
+        <!-- Toevoegen knop -->
+        <div class="add-btn-wrap">
+          <a href="pages/project-toevoegen.html" class="btn btn-dark">＋ TOEVOEGEN</a>
+        </div>
+
+      </div><!-- /widget-projecten -->
+
+      <div class="divider"></div>
+
+      <!-- To-do's widget -->
+      <div class="widget" id="widget-todos" data-widget="todos">
+        <div class="widget-handle" title="Verslepen">⠿</div>
+
+        <!-- To-do sectie -->
+        <section class="todo-lijst">
+          <h2 class="todo-section-title">To do's:</h2>
+
+          <!-- To-do item -->
+          <div class="todo-item">
+            <div class="todo-check" onclick="vinkAf(this)"></div>
+            <div class="todo-content">
+              <div class="todo-title">Website NTFU</div>
+              <div class="todo-project">NTFU – Website</div>
+            </div>
+            <span class="todo-date">Morgen</span>
+            <button onclick="this.closest('.todo-item').remove()"
+              style="background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:16px; margin-left:12px;">✕</button>
+          </div>
+
+          <!-- To-do item -->
+          <div class="todo-item">
+            <div class="todo-check" onclick="vinkAf(this)"></div>
+            <div class="todo-content">
+              <div class="todo-title">Update Close</div>
+              <div class="todo-project">Libéma open – App</div>
+            </div>
+            <span class="todo-date">Morgen</span>
+            <button onclick="this.closest('.todo-item').remove()"
+              style="background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:16px; margin-left:12px;">✕</button>
+          </div>
+
+          <!-- TO-DO TOEVOEGEN KNOP -->
+          <div style="display:flex; justify-content:center; margin-top:16px;">
+            <a href="pages/todo-toevoegen.html" class="btn btn-dark">＋ TOEVOEGEN</a>
+          </div>
+
+        </section>
+
+      </div><!-- /widget-todos -->
+
+    </main>
+  </div>
+  <script src="js/nav.js"></script>
+  <script src="js/home.js"></script>
+</body>
+
+</html>

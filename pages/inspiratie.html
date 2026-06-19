@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContentKit — Inspiratie</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .project-bar-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .project-bar-fase {
+      font-size: 16px;
+      color: var(--text-secondary);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .content-section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .media-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .media-thumb-reel {
+      width: 160px;
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card-bg);
+      flex-shrink: 0;
+    }
+
+    .media-thumb-post {
+      width: 150px;
+      height: 150px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card-bg);
+      flex-shrink: 0;
+    }
+
+    .media-thumb-reel img,
+    .media-thumb-post img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-label {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 8px;
+    }
+
+    /* Fase segmenten klikbaar */
+    .fase-seg-insp {
+      flex: 1;
+      border-radius: 100px;
+      cursor: pointer;
+      opacity: 0.35;
+      transition: opacity 0.2s, transform 0.15s;
+      height: 8px;
+    }
+
+    .fase-seg-insp.actief {
+      opacity: 1;
+    }
+
+    .fase-seg-insp:hover {
+      opacity: 0.7;
+      transform: scaleY(1.3);
+    }
+
+    .fase-lbl-insp {
+      flex: 1;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      cursor: pointer;
+      padding: 2px 0;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+
+    .fase-lbl-insp.huidig {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .fase-lbl-insp:hover {
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+
+<body data-page="inspiratie">
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-logo" style="text-decoration:none; color:var(--accent);">Dashboard</a>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Projecten</div>
+        <a href="project-libema.html" class="sidebar-item" data-target="project-libema">Libéma open</a>
+        <a href="project.html" class="sidebar-item" data-target="project-zlm">ZLM Tour</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label tools">Tools</div>
+        <a href="inspiratie.html" class="sidebar-item" data-target="inspiratie">Inspiratie</a>
+        <a href="trendwatcher.html" class="sidebar-item" data-target="trendwatcher">Trendwatcher</a>
+        <a href="analyse.html" class="sidebar-item" data-target="analyse">Analyse</a>
+        <a href="test-doelgroep/index.html" class="sidebar-item" data-target="test-doelgroep">Test doelgroep</a>
+        <a href="kennis-hub.html" class="sidebar-item" data-target="kennis-hub">Kennis hub</a>
+        <a href="todos.html" class="sidebar-item" data-target="todos">To do's</a>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <a onclick="history.back()" class="back-link">← Terug</a>
+
+      <!-- Header: titel links, fasebalk + projectnaam rechts -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+        <h1 class="page-title" style="margin-bottom:0;">Inspiratie</h1>
+
+        <div style="display:flex; align-items:flex-end; gap:20px;">
+
+          <!-- Klikbare fasebalk -->
+          <div style="width: 300px;">
+            <div style="display:flex; gap:5px; margin-bottom:6px;">
+              <div class="fase-seg-insp" id="is1" style="background:#7B9FC4;" onclick="kiesFaseInsp(1)"></div>
+              <div class="fase-seg-insp" id="is2" style="background:#3A6EA8;" onclick="kiesFaseInsp(2)"></div>
+              <div class="fase-seg-insp" id="is3" style="background:#8BAF7A;" onclick="kiesFaseInsp(3)"></div>
+              <div class="fase-seg-insp" id="is4" style="background:#A8C48A;" onclick="kiesFaseInsp(4)"></div>
+            </div>
+            <div style="display:flex;">
+              <div class="fase-lbl-insp" id="il1" onclick="kiesFaseInsp(1)">Oriëntatie</div>
+              <div class="fase-lbl-insp" id="il2" onclick="kiesFaseInsp(2)">Overweging</div>
+              <div class="fase-lbl-insp" id="il3" onclick="kiesFaseInsp(3)">Actie</div>
+              <div class="fase-lbl-insp" id="il4" onclick="kiesFaseInsp(4)">Loyaliteit</div>
+            </div>
+          </div>
+
+          <!-- Project naam + fase -->
+          <div style="display:flex; align-items:center; gap:10px; white-space:nowrap; align-self:flex-end;">
+            <span class="project-bar-name">ZLM Tour</span>
+            <span class="project-bar-fase">Fase: <span id="insp-fase-nr">2</span></span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="tab-bar">
+        <button class="tab active" data-tab="formats">Formats</button>
+        <button class="tab" data-tab="bereik">Bereik</button>
+        <button class="tab" data-tab="post">Post</button>
+        <button class="tab" data-tab="reels">Reels</button>
+      </div>
+
+      <!-- Twee kolommen -->
+      <div class="content-grid">
+
+        <!-- LINKER KOLOM: Voorgestelde content -->
+        <div>
+          <div class="content-section-title">Voorgesteld</div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+            Reels en posts aanbevolen op basis van trending content in jouw sportcategorie.
+          </p>
+
+          <div class="section-title" style="font-size:15px; margin-bottom:10px;">Reels</div>
+          <div class="media-row" style="margin-bottom:24px;">
+            <a href="https://www.instagram.com/p/DY-jw93ImY6/" target="_blank" style="flex-shrink:0;">
+              <div class="media-thumb-reel">
+                <img src="../images/Trend1.jpg" alt="Reel 1">
+              </div>
+            </a>
+            <div class="media-thumb-reel img-placeholder"><span class="thumb-label">Reel 2</span></div>
+            <div class="media-thumb-reel img-placeholder"><span class="thumb-label">Reel 3</span></div>
+          </div>
+
+          <div class="section-title" style="font-size:15px; margin-bottom:10px;">Posts</div>
+          <div class="media-row">
+            <div class="media-thumb-post img-placeholder"><span class="thumb-label">Post 1</span></div>
+            <div class="media-thumb-post img-placeholder"><span class="thumb-label">Post 2</span></div>
+            <div class="media-thumb-post img-placeholder"><span class="thumb-label">Post 3</span></div>
+          </div>
+        </div>
+
+        <!-- RECHTER KOLOM: Opgeslagen eigen content -->
+        <div>
+          <div class="content-section-title">Opgeslagen</div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+            Door jou of je team opgeslagen Instagram content die interessant is voor dit project.
+          </p>
+
+          <!-- Vaste mappen -->
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+            <div style="width:150px; cursor:pointer;" onclick="toggleMap('trending')">
+              <div
+                style="width:150px; height:150px; background:var(--card-bg); border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; border:1px solid var(--border);">
+                <span style="font-size:32px;">📁</span>
+                <span style="font-size:13px; font-weight:600;">Trending</span>
+              </div>
+            </div>
+            <div style="width:150px; cursor:pointer;" onclick="toggleMap('funny')">
+              <div
+                style="width:150px; height:150px; background:var(--card-bg); border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; border:1px solid var(--border);">
+                <span style="font-size:32px;">📁</span>
+                <span style="font-size:13px; font-weight:600;">Funny</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map inhoud (uitgeklapt) -->
+          <div id="map-trending" style="display:none; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <div style="font-size:13px; font-weight:600; color:var(--text-secondary);">📁 Trending</div>
+              <button onclick="toggleMap('trending')"
+                style="background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:14px;">✕</button>
+            </div>
+            <div class="media-row" style="flex-wrap:wrap; gap:12px;">
+              <a href="https://www.instagram.com/p/DY-jw93ImY6/" target="_blank" style="flex-shrink:0;">
+                <div class="media-thumb-reel">
+                  <img src="../images/Funny1.jpg" alt="Reel 1">
+                </div>
+              </a>
+              <div class="media-thumb-post img-placeholder"><span class="thumb-label">Trending 2</span></div>
+              <div class="media-thumb-post img-placeholder"><span class="thumb-label">Trending 3</span></div>
+            </div>
+          </div>
+
+          <div id="map-funny" style="display:none; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <div style="font-size:13px; font-weight:600; color:var(--text-secondary);">📁 Funny</div>
+              <button onclick="toggleMap('funny')"
+                style="background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:14px;">✕</button>
+            </div>
+            <div class="media-row" style="flex-wrap:wrap; gap:12px;">
+              <a href="https://www.instagram.com/p/DZSglxpt71z/" target="_blank" style="flex-shrink:0;">
+                <div class="media-thumb-reel">
+                  <img src="../images/Funny2.jpg" alt="Reel 1">
+                </div>
+              </a>
+              <a href="https://www.instagram.com/p/DZAN9HptQ7w/" target="_blank" style="flex-shrink:0;">
+                <div class="media-thumb-reel">
+                  <img src="../images/Funny3.jpg" alt="Reel 1">
+                </div>
+              </a>
+              <div class="media-thumb-post img-placeholder"><span class="thumb-label">Funny 3</span></div>
+            </div>
+          </div>
+
+          <!-- Losse opgeslagen items via localStorage -->
+          <div id="opgeslagen-lijst" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px;"></div>
+
+          <button class="btn btn-ghost" style="font-size:13px;"
+            onclick="document.getElementById('upload-form').style.display='flex'">
+            ＋ Content opslaan
+          </button>
+
+          <!-- Upload formulier -->
+          <div id="upload-form"
+            style="display:none; flex-direction:column; gap:10px; margin-top:16px; background:var(--card-bg); border-radius:12px; padding:16px;">
+            <input type="text" id="upload-url" placeholder="Instagram URL of omschrijving"
+              style="padding:10px 14px; border-radius:8px; border:1px solid var(--border); font-family:inherit; font-size:14px; background:var(--bg);">
+            <input type="text" id="upload-label" placeholder="Label (bijv. 'goede hook')"
+              style="padding:10px 14px; border-radius:8px; border:1px solid var(--border); font-family:inherit; font-size:14px; background:var(--bg);">
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" onclick="slaanOp()">Opslaan</button>
+              <button class="btn btn-ghost"
+                onclick="document.getElementById('upload-form').style.display='none'">Annuleren</button>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /content-grid -->
+
+    </main>
+  </div>
+
+  <script src="../js/nav.js"></script>
+  <script>
+    // Startfase
+    const startFaseInsp = 2;
+
+    function kiesFaseInsp(nr) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById('is' + i).classList.toggle('actief', i === nr);
+        document.getElementById('il' + i).classList.toggle('huidig', i === nr);
+      }
+      document.getElementById('insp-fase-nr').textContent = nr;
+    }
+
+    kiesFaseInsp(startFaseInsp);
+
+    // Tab schakelaar
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      laadOpgeslagen();
+    });
+
+    function slaanOp() {
+      const url = document.getElementById('upload-url').value.trim();
+      const label = document.getElementById('upload-label').value.trim();
+      if (!url) return;
+
+      const items = JSON.parse(localStorage.getItem('inspiratie-opgeslagen') || '[]');
+      items.push({ url, label, datum: new Date().toLocaleDateString('nl-NL') });
+      localStorage.setItem('inspiratie-opgeslagen', JSON.stringify(items));
+
+      document.getElementById('upload-url').value = '';
+      document.getElementById('upload-label').value = '';
+      document.getElementById('upload-form').style.display = 'none';
+      laadOpgeslagen();
+    }
+
+    function laadOpgeslagen() {
+      const items = JSON.parse(localStorage.getItem('inspiratie-opgeslagen') || '[]');
+      const lijst = document.getElementById('opgeslagen-lijst');
+      lijst.innerHTML = items.map((item, i) => `
+    <div style="position:relative; width:150px;">
+      <a href="${item.url}" target="_blank" style="text-decoration:none;">
+        <div class="media-thumb-post img-placeholder" style="width:150px; height:150px; cursor:pointer;">
+          <span style="font-size:11px; text-align:center; padding:8px; color:var(--text-muted);">${item.label || item.url}</span>
+        </div>
+      </a>
+      <div style="font-size:10px; color:var(--text-muted); margin-top:4px;">${item.datum}</div>
+      <button onclick="verwijder(${i})" style="position:absolute; top:4px; right:4px; background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:12px;">✕</button>
+    </div>
+  `).join('');
+    }
+
+    function verwijder(index) {
+      const items = JSON.parse(localStorage.getItem('inspiratie-opgeslagen') || '[]');
+      items.splice(index, 1);
+      localStorage.setItem('inspiratie-opgeslagen', JSON.stringify(items));
+      laadOpgeslagen();
+    }
+
+    function toggleMap(naam) {
+      const mappen = ['trending', 'funny'];
+      mappen.forEach(m => {
+        if (m !== naam) document.getElementById('map-' + m).style.display = 'none';
+      });
+      const el = document.getElementById('map-' + naam);
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+  </script>
+</body>
+
+</html>

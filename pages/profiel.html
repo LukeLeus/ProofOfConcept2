@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContentKit — Profiel</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* ---- Tool toggle kaarten ---- */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .tool-kaart {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .tool-kaart:hover {
+      background: var(--border);
+    }
+
+    .tool-kaart.actief {
+      border-color: var(--accent);
+      background: #fff4f2;
+    }
+
+    .tool-kaart input[type="checkbox"] {
+      display: none;
+    }
+
+    .tool-toggle {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .tool-kaart.actief .tool-toggle {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tool-toggle::after {
+      content: '';
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid white;
+      border-bottom: 2px solid white;
+      transform: rotate(-45deg) translateY(-1px);
+      display: none;
+    }
+
+    .tool-kaart.actief .tool-toggle::after {
+      display: block;
+    }
+
+    .tool-info {
+      flex: 1;
+    }
+
+    .tool-naam {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tool-omschrijving {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ---- Naam sectie ---- */
+    .profiel-naam-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+
+    .profiel-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profiel-naam-tekst {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .profiel-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ---- Opgeslagen melding ---- */
+    .opgeslagen-melding {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      color: #4CAF50;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .opgeslagen-melding.zichtbaar {
+      display: flex;
+    }
+
+    @media (max-width: 600px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body data-page="profiel">
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-logo" style="text-decoration:none; color:var(--accent);">Dashboard</a>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Projecten</div>
+        <a href="project-libema.html" class="sidebar-item" data-target="project-libema">Libéma open</a>
+        <a href="project.html" class="sidebar-item" data-target="project-zlm">ZLM Tour</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label tools">Tools</div>
+        <a href="inspiratie.html" class="sidebar-item" data-target="inspiratie">Inspiratie</a>
+        <a href="trendwatcher.html" class="sidebar-item" data-target="trendwatcher">Trendwatcher</a>
+        <a href="analyse.html" class="sidebar-item" data-target="analyse">Analyse</a>
+        <a href="test-doelgroep/index.html" class="sidebar-item" data-target="test-doelgroep">Test doelgroep</a>
+        <a href="kennis-hub.html" class="sidebar-item" data-target="kennis-hub">Kennis hub</a>
+        <a href="todos.html" class="sidebar-item" data-target="todos">To do's</a>
+      </div>
+      <div class="sidebar-section" style="margin-top:auto;">
+        <a href="profiel.html" class="sidebar-item active" data-target="profiel">Profiel</a>
+      </div>
+    </aside>
+
+    <!-- Hoofdinhoud -->
+    <main class="main">
+      <a onclick="history.back()" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--text-muted); text-decoration:none; cursor:pointer; margin-bottom:16px;">← Terug</a>
+      <h1 class="page-title">Profiel</h1>
+
+      <!-- Naam kaart -->
+      <div class="profiel-naam-wrap">
+        <div class="profiel-avatar" id="avatar-initiaal">?</div>
+        <div>
+          <div class="profiel-naam-tekst" id="profiel-naam-tekst">—</div>
+          <div class="profiel-sub">Pas hieronder aan welke tools jij gebruikt</div>
+        </div>
+      </div>
+
+      <!-- Sectie label -->
+      <p class="page-subtitle" style="margin-bottom:20px;">Mijn tools</p>
+
+      <!-- Opgeslagen melding -->
+      <div class="opgeslagen-melding" id="opgeslagen-melding">
+        <span>✓</span> Opgeslagen
+      </div>
+
+      <!-- Tools grid -->
+      <div class="tools-grid" id="tools-grid">
+        <!-- dynamisch via JS -->
+      </div>
+
+      <button class="btn btn-primary" onclick="opslaan()">Opslaan</button>
+
+    </main>
+  </div>
+
+  <script src="../js/nav.js"></script>
+  <script>
+    // ---- Login guard ----
+    if (!sessionStorage.getItem('ck_naam')) {
+      window.location.replace('../login.html');
+    }
+
+    const ALLE_TOOLS = [
+      { id: 'inspiratie',     naam: 'Inspiratie',     omschrijving: 'Content ideeën & voorbeelden' },
+      { id: 'trendwatcher',   naam: 'Trendwatcher',   omschrijving: 'Actuele trends volgen' },
+      { id: 'analyse',        naam: 'Analyse',        omschrijving: 'Statistieken & prestaties' },
+      { id: 'test-doelgroep', naam: 'Test doelgroep', omschrijving: "Persona's & doelgroepen" },
+      { id: 'kennis-hub',     naam: 'Kennis hub',     omschrijving: 'Gedeelde kennis & bronnen' },
+      { id: 'todos',          naam: "To do's",        omschrijving: 'Taken & planning' },
+    ];
+
+    const naam = sessionStorage.getItem('ck_naam') || '';
+    const actief = JSON.parse(sessionStorage.getItem('ck_tools') || '[]');
+
+    // Naam tonen
+    document.getElementById('profiel-naam-tekst').textContent = naam;
+    document.getElementById('avatar-initiaal').textContent = naam.charAt(0).toUpperCase();
+
+    // Grid opbouwen
+    const grid = document.getElementById('tools-grid');
+    ALLE_TOOLS.forEach(tool => {
+      const isActief = actief.includes(tool.id);
+      const label = document.createElement('label');
+      label.className = 'tool-kaart' + (isActief ? ' actief' : '');
+      label.innerHTML = `
+        <input type="checkbox" value="${tool.id}"${isActief ? ' checked' : ''}>
+        <span class="tool-toggle"></span>
+        <span class="tool-info">
+          <span class="tool-naam">${tool.naam}</span>
+          <span class="tool-omschrijving">${tool.omschrijving}</span>
+        </span>
+      `;
+      label.addEventListener('click', () => {
+        const cb = label.querySelector('input');
+        setTimeout(() => {
+          label.classList.toggle('actief', cb.checked);
+        }, 0);
+      });
+      grid.appendChild(label);
+    });
+
+    // Opslaan
+    function opslaan() {
+      const geselecteerd = Array.from(
+        document.querySelectorAll('.tools-grid input[type="checkbox"]:checked')
+      ).map(cb => cb.value);
+
+      sessionStorage.setItem('ck_tools', JSON.stringify(geselecteerd));
+
+      // Sidebar tools direct bijwerken
+      document.querySelectorAll('.sidebar-item[data-target]').forEach(item => {
+        const target = item.getAttribute('data-target');
+        const toolIds = ['inspiratie', 'trendwatcher', 'analyse', 'test-doelgroep', 'kennis-hub', 'todos'];
+        if (toolIds.includes(target)) {
+          item.style.display = geselecteerd.includes(target) ? '' : 'none';
+        }
+      });
+
+      // Melding tonen
+      const melding = document.getElementById('opgeslagen-melding');
+      melding.classList.add('zichtbaar');
+      setTimeout(() => melding.classList.remove('zichtbaar'), 2500);
+    }
+  </script>
+</body>
+
+</html>

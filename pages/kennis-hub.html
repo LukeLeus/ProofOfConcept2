@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContentKit — Kennis Hub</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.12s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: var(--text-primary);
+      color: var(--white);
+      border-color: var(--text-primary);
+    }
+
+    /* Tabel */
+    .kennis-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+    }
+
+    .kennis-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 10px 14px;
+      border-bottom: 2px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .kennis-table td {
+      padding: 14px 14px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .kennis-table tr {
+      transition: background 0.1s;
+      cursor: pointer;
+    }
+
+    .kennis-table tr:hover td {
+      background: var(--card-bg);
+    }
+
+    .topic-link {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Tag pills */
+    .tags-wrap {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tag-platform {
+      background: #EAF2FF;
+      color: #3A6EA8;
+    }
+
+    .tag-hook {
+      background: #FFF3E0;
+      color: #E65100;
+    }
+
+    .tag-trend {
+      background: #F3E5F5;
+      color: #7B1FA2;
+    }
+
+    .tag-ontwikk {
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+
+    .tag-doel {
+      background: #FCE4EC;
+      color: #C62828;
+    }
+
+    .tag-project {
+      background: #E3F2FD;
+      color: #1565C0;
+    }
+
+    /* Project badges */
+    .project-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* Back link */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+
+    .back-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* Detail */
+    .detail-tags-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .detail-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .detail-section {
+      margin-bottom: 28px;
+    }
+
+    .detail-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .detail-body {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      max-width: 680px;
+    }
+
+    .bron-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--card-bg);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .bron-item:hover {
+      background: var(--border);
+    }
+
+    .voorbeeld-item {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .add-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+
+<body data-page="kennis-hub">
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-logo" style="text-decoration:none; color:var(--accent);">Dashboard</a>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Projecten</div>
+        <a href="project-libema.html" class="sidebar-item" data-target="project-libema">Libéma open</a>
+        <a href="project.html" class="sidebar-item" data-target="project-zlm">ZLM Tour</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label tools">Tools</div>
+        <a href="inspiratie.html" class="sidebar-item">Inspiratie</a>
+        <a href="trendwatcher.html" class="sidebar-item">Trendwatcher</a>
+        <a href="analyse.html" class="sidebar-item">Analyse</a>
+        <a href="test-doelgroep/index.html" class="sidebar-item">Test doelgroep</a>
+        <a href="kennis-hub.html" class="sidebar-item active" data-target="kennis-hub">Kennis hub</a>
+        <a href="todos.html" class="sidebar-item" data-target="todos">To do's</a>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- === LIJST SCHERM === -->
+      <div id="list-screen">
+
+        <h1 class="page-title" style="color:var(--text-primary);">KENNIS HUB</h1>
+
+        <!-- Filter chips -->
+        <div class="filter-chips">
+          <button class="chip active" onclick="filterKennis('alles', this)">Alles</button>
+          <button class="chip" onclick="filterKennis('instagram', this)">Instagram</button>
+          <button class="chip" onclick="filterKennis('tiktok', this)">TikTok</button>
+          <button class="chip" onclick="filterKennis('hook', this)">Hooks</button>
+          <button class="chip" onclick="filterKennis('trend', this)">Trends</button>
+          <button class="chip" onclick="filterKennis('ontwikkeling', this)">Ontwikkelingen</button>
+          <button class="chip" onclick="filterKennis('bereik', this)">Bereik</button>
+          <button class="chip" onclick="filterKennis('engagement', this)">Engagement</button>
+        </div>
+
+        <!-- Tabel -->
+        <table class="kennis-table">
+          <thead>
+            <tr>
+              <th style="width:220px;">Tags</th>
+              <th>Topic</th>
+              <th style="width:180px;">Project</th>
+              <th style="width:100px;">Auteur</th>
+              <th style="width:90px;">Datum</th>
+            </tr>
+          </thead>
+          <tbody id="kennis-tbody">
+
+            <!-- Rij 1 -->
+            <tr data-tags="instagram,bereik" onclick="openDetail(0)">
+              <td>
+                <div class="tags-wrap">
+                  <span class="tag tag-platform">Instagram</span>
+                  <span class="tag tag-doel">Bereik</span>
+                </div>
+              </td>
+              <td class="topic-link">Collabs verbergen op Instagram</td>
+              <td>
+                <span class="project-badge">ZLM Tour</span>
+                <span class="project-badge" style="margin-left:4px;">Libéma open</span>
+              </td>
+              <td>Jordan</td>
+              <td>03 juni</td>
+            </tr>
+
+            <!-- Rij 2 -->
+            <tr data-tags="instagram,hook" onclick="openDetail(1)">
+              <td>
+                <div class="tags-wrap">
+                  <span class="tag tag-platform">Instagram</span>
+                  <span class="tag tag-hook">Hook</span>
+                </div>
+              </td>
+              <td class="topic-link">3 hooks voor Instagram Reels</td>
+              <td>
+                <span class="project-badge">Alle projecten</span>
+              </td>
+              <td>Niels</td>
+              <td>01 juni</td>
+            </tr>
+
+            <!-- Rij 3 -->
+            <tr data-tags="tiktok,trend" onclick="openDetail(2)">
+              <td>
+                <div class="tags-wrap">
+                  <span class="tag tag-platform">TikTok</span>
+                  <span class="tag tag-trend">Trend</span>
+                </div>
+              </td>
+              <td class="topic-link">Trending audio formats Q2 2026</td>
+              <td>
+                <span class="project-badge">ZLM Tour</span>
+              </td>
+              <td>Luke</td>
+              <td>28 mei</td>
+            </tr>
+
+            <!-- Rij 4 -->
+            <tr data-tags="instagram,ontwikkeling" onclick="openDetail(3)">
+              <td>
+                <div class="tags-wrap">
+                  <span class="tag tag-platform">Instagram</span>
+                  <span class="tag tag-ontwikk">Ontwikkeling</span>
+                </div>
+              </td>
+              <td class="topic-link">Instagram algoritme update mei 2026</td>
+              <td>
+                <span class="project-badge">Alle projecten</span>
+              </td>
+              <td>Jordan</td>
+              <td>20 mei</td>
+            </tr>
+
+            <!-- Rij 5 -->
+            <tr data-tags="instagram,engagement" onclick="openDetail(4)">
+              <td>
+                <div class="tags-wrap">
+                  <span class="tag tag-platform">Instagram</span>
+                  <span class="tag tag-doel">Engagement</span>
+                </div>
+              </td>
+              <td class="topic-link">Polls in Stories verhogen engagement</td>
+              <td>
+                <span class="project-badge">Libéma open</span>
+              </td>
+              <td>Yara</td>
+              <td>15 mei</td>
+            </tr>
+
+          </tbody>
+        </table>
+
+        <!-- Toevoegen -->
+        <div class="add-row">
+          <a href="kennis-hub-toevoegen.html" class="btn btn-dark">＋ TOEVOEGEN</a>
+        </div>
+
+      </div><!-- /#list-screen -->
+
+      <!-- === DETAIL SCHERM === -->
+      <div id="detail-screen" style="display:none;">
+
+        <a onclick="showList()" class="back-link">← Terug</a>
+        <button id="detail-verwijder-btn" onclick="verwijderItem()"
+          style="display:none; background:none; border:1.5px solid var(--border); border-radius:8px; padding:6px 14px; font-family:'DM Sans',sans-serif; font-size:13px; color:var(--accent); cursor:pointer; margin-left:12px;">Verwijderen</button>
+        <h1 class="page-title" style="color:var(--text-primary); margin-bottom:6px;">KENNIS HUB</h1>
+        <div class="detail-title" id="detail-title" style="font-size:22px; font-weight:700; margin-bottom:12px;"></div>
+
+        <!-- Tags -->
+        <div class="detail-tags-row" id="detail-tags"></div>
+
+        <!-- Meta -->
+        <div class="detail-meta" id="detail-meta"></div>
+
+        <!-- Inhoud -->
+        <div class="detail-section">
+          <div class="detail-section-title">Inhoud</div>
+          <div class="detail-body" id="detail-body"></div>
+        </div>
+
+        <!-- Bronnen -->
+        <div class="detail-section" id="detail-bronnen-wrap">
+          <div class="detail-section-title">Bronnen & links</div>
+          <div id="detail-bronnen"></div>
+        </div>
+
+        <!-- Voorbeelden -->
+        <div class="detail-section" id="detail-voorbeelden-wrap">
+          <div class="detail-section-title">Voorbeelden</div>
+          <div id="detail-voorbeelden"></div>
+        </div>
+
+      </div><!-- /#detail-screen -->
+
+    </main>
+  </div>
+
+  <script src="../js/nav.js"></script>
+  <script>
+
+    /* ============================================
+       KENNIS DATA
+       Voeg hier nieuwe items toe of pas bestaande aan.
+       tags: array van strings (moeten overeenkomen met filter chips)
+       bronnen: [{ label, url }]
+       voorbeelden: [{ tekst }]
+       ============================================ */
+    const kennisData = [
+      {
+        titel: 'Collabs verbergen op Instagram',
+        tags: ['Instagram', 'Bereik'],
+        tagClasses: ['tag-platform', 'tag-doel'],
+        project: ['ZLM Tour', 'Libéma open'],
+        auteur: 'Jordan',
+        datum: '03 juni',
+        inhoud: `<p>Door collabs te verbergen op Instagram kun je bereik genereren zonder dat het zichtbaar is als samenwerking. Dit is handig wanneer je subtiel wilt samenwerken met een partner of influencer.</p>
+        <p><strong>Hoe werkt het:</strong></p>
+        <ul style="margin:10px 0 10px 20px;">
+          <li>Ga naar instellingen van je post</li>
+          <li>Verwijder de collab-tag na goedkeuring</li>
+          <li>De post blijft wel zichtbaar op beide pagina's</li>
+        </ul>
+        <p>Gebruik dit voor: samenwerkingen met gemeentes, sponsors en andere organisaties die geen directe merkvermelding willen.</p>`,
+        bronnen: [
+          { label: 'Instagram Help Center — Collabs', url: 'https://help.instagram.com' },
+          { label: 'Social Media Today artikel', url: 'https://socialmediatoday.com' }
+        ],
+        voorbeelden: [
+          { tekst: 'ZLM Tour × Gemeente Goes: post zichtbaar op beide pagina\'s zonder collab-label' },
+          { tekst: 'Libéma open × Vriendenloterij: subtiele samenwerking in Reel' }
+        ]
+      },
+      {
+        titel: '3 hooks voor Instagram Reels',
+        tags: ['Instagram', 'Hook'],
+        tagClasses: ['tag-platform', 'tag-hook'],
+        project: ['Alle projecten'],
+        auteur: 'Niels',
+        datum: '01 juni',
+        inhoud: `<p>De eerste 2 seconden van een Reel bepalen of iemand blijft kijken. Gebruik één van deze bewezen hooks:</p>
+        <ul style="margin:10px 0 10px 20px;">
+          <li><strong>De belofte:</strong> "Dit wist je nog niet over [onderwerp]..."</li>
+          <li><strong>De vraag:</strong> "Weet jij al hoe je [resultaat] behaalt?"</li>
+          <li><strong>De actie:</strong> Begin direct in het midden van een spannend moment</li>
+        </ul>`,
+        bronnen: [
+          { label: 'Later.com — Best Instagram Hooks', url: 'https://later.com' }
+        ],
+        voorbeelden: [
+          { tekst: '"Zo win je een ronde in de ZLM Tour..." — directe actie hook' },
+          { tekst: '"Weet jij al waar de finish dit jaar is?" — vraag hook' }
+        ]
+      },
+      {
+        titel: 'Trending audio formats Q2 2026',
+        tags: ['TikTok', 'Trend'],
+        tagClasses: ['tag-platform', 'tag-trend'],
+        project: ['ZLM Tour'],
+        auteur: 'Luke',
+        datum: '28 mei',
+        inhoud: `<p>In Q2 2026 domineren de volgende audioformats op TikTok en Reels:</p>
+        <ul style="margin:10px 0 10px 20px;">
+          <li>Slow-motion + ambient sound</li>
+          <li>POV-voice-overs zonder muziek</li>
+          <li>Vintage cassette filters met lofi beats</li>
+        </ul>`,
+        bronnen: [
+          { label: 'TikTok Creative Center', url: 'https://ads.tiktok.com/business/creativecenter' }
+        ],
+        voorbeelden: []
+      },
+      {
+        titel: 'Instagram algoritme update mei 2026',
+        tags: ['Instagram', 'Ontwikkeling'],
+        tagClasses: ['tag-platform', 'tag-ontwikk'],
+        project: ['Alle projecten'],
+        auteur: 'Jordan',
+        datum: '20 mei',
+        inhoud: `<p>Instagram heeft in mei 2026 het algoritme bijgewerkt. Belangrijkste wijzigingen:</p>
+        <ul style="margin:10px 0 10px 20px;">
+          <li>Originele content krijgt meer voorrang dan reshares</li>
+          <li>Saves tellen zwaarder dan likes</li>
+          <li>Langere kijktijd (>15 sec) boosted de distributie</li>
+        </ul>`,
+        bronnen: [
+          { label: 'Adam Mosseri — Instagram blog', url: 'https://about.instagram.com' }
+        ],
+        voorbeelden: []
+      },
+      {
+        titel: 'Polls in Stories verhogen engagement',
+        tags: ['Instagram', 'Engagement'],
+        tagClasses: ['tag-platform', 'tag-doel'],
+        project: ['Libéma open'],
+        auteur: 'Yara',
+        datum: '15 mei',
+        inhoud: `<p>Stories met een poll sticker genereren gemiddeld 2x meer interactie dan Stories zonder. Tips:</p>
+        <ul style="margin:10px 0 10px 20px;">
+          <li>Stel een vraag die direct relevant is voor de fan</li>
+          <li>Gebruik de resultaten als input voor volgende content</li>
+          <li>Combineer met een swipe-up of link in bio CTA</li>
+        </ul>`,
+        bronnen: [],
+        voorbeelden: [
+          { tekst: '"Wie gaat winnen dit weekend? 🚴" — simpele poll die fans activeert' }
+        ]
+      }
+    ];
+
+    /* ============================================
+       FILTER LOGICA
+       ============================================ */
+    function filterKennis(type, btn) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+
+      const rijen = document.querySelectorAll('#kennis-tbody tr[data-tags]');
+      rijen.forEach(rij => {
+        const tags = rij.getAttribute('data-tags') || '';
+        rij.style.display = (type === 'alles' || tags.includes(type)) ? '' : 'none';
+      });
+    }
+
+    /* ============================================
+       DETAIL LOGICA
+       ============================================ */
+    function openDetail(index) {
+      const item = kennisData[index];
+      if (!item) return;
+
+      document.getElementById('list-screen').style.display = 'none';
+      document.getElementById('detail-screen').style.display = 'block';
+
+      document.getElementById('detail-title').textContent = item.titel;
+      document.getElementById('detail-meta').textContent = `${item.auteur} · ${item.datum}`;
+      document.getElementById('detail-body').innerHTML = item.inhoud;
+
+      // Tags
+      document.getElementById('detail-tags').innerHTML = item.tags.map((t, i) =>
+        `<span class="tag ${item.tagClasses[i]}">${t}</span>`
+      ).join('') + item.project.map(p =>
+        `<span class="tag tag-project">${p}</span>`
+      ).join('');
+
+      // Bronnen
+      const bronnen = item.bronnen;
+      if (bronnen.length > 0) {
+        document.getElementById('detail-bronnen-wrap').style.display = 'block';
+        document.getElementById('detail-bronnen').innerHTML = bronnen.map(b =>
+          `<a href="${b.url}" target="_blank" class="bron-item">🔗 ${b.label}</a>`
+        ).join('');
+      } else {
+        document.getElementById('detail-bronnen-wrap').style.display = 'none';
+      }
+
+      // Voorbeelden
+      const voorbeelden = item.voorbeelden;
+      if (voorbeelden.length > 0) {
+        document.getElementById('detail-voorbeelden-wrap').style.display = 'block';
+        document.getElementById('detail-voorbeelden').innerHTML = voorbeelden.map(v =>
+          `<div class="voorbeeld-item">💡 ${v.tekst}</div>`
+        ).join('');
+      } else {
+        document.getElementById('detail-voorbeelden-wrap').style.display = 'none';
+      }
+
+      const hardcodedCount = kennisData.length - JSON.parse(localStorage.getItem('kennis-items') || '[]').length;
+      const isOpgeslagen = index >= hardcodedCount;
+      document.getElementById('detail-verwijder-btn').style.display = isOpgeslagen ? 'inline-block' : 'none';
+      document.getElementById('detail-verwijder-btn').setAttribute('data-index', index);
+    }
+
+    function showList() {
+      document.getElementById('list-screen').style.display = 'block';
+      document.getElementById('detail-screen').style.display = 'none';
+    }
+
+    /* ============================================
+       LAAD OPGESLAGEN ITEMS UIT LOCALSTORAGE
+       ============================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      const opgeslagen = JSON.parse(localStorage.getItem('kennis-items') || '[]');
+      const tbody = document.getElementById('kennis-tbody');
+
+      opgeslagen.forEach((item, i) => {
+        const index = kennisData.length + i;
+        kennisData.push(item);
+
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-tags', item.tags.map(t => t.toLowerCase()).join(','));
+        tr.setAttribute('onclick', `openDetail(${index})`);
+        tr.innerHTML = `
+          <td><div class="tags-wrap">${item.tags.map((t, ti) =>
+          `<span class="tag ${item.tagClasses?.[ti] || 'tag-platform'}">${t}</span>`
+        ).join('')}</div></td>
+          <td class="topic-link">${item.titel}</td>
+          <td>${item.project.map(p => `<span class="project-badge">${p}</span>`).join(' ')}</td>
+          <td>${item.auteur}</td>
+          <td>${item.datum}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    });
+
+    function verwijderItem() {
+      const btn = document.getElementById('detail-verwijder-btn');
+      const index = parseInt(btn.getAttribute('data-index'));
+      const hardcodedCount = kennisData.length - JSON.parse(localStorage.getItem('kennis-items') || '[]').length;
+      const opslaanIndex = index - hardcodedCount;
+
+      const items = JSON.parse(localStorage.getItem('kennis-items') || '[]');
+      items.splice(opslaanIndex, 1);
+      localStorage.setItem('kennis-items', JSON.stringify(items));
+
+      showList();
+      location.reload();
+    }
+
+  </script>
+</body>
+
+</html>

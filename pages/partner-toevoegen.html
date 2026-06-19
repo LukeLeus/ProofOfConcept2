@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContentKit — Partner toevoegen</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .form-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 480px;
+    }
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      background: var(--white);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+      margin-bottom: 20px;
+    }
+    .form-input:focus { border-color: var(--accent); }
+  </style>
+</head>
+<body data-page="partner-toevoegen">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a href="../index.html" class="sidebar-logo" style="text-decoration:none; color:var(--accent);">Dashboard</a>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Projecten</div>
+        <a href="project-libema.html" class="sidebar-item">Libéma open</a>
+        <a href="project.html" class="sidebar-item">ZLM Tour</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label tools">Tools</div>
+        <a href="inspiratie.html" class="sidebar-item" data-target="inspiratie">Inspiratie</a>
+        <a href="trendwatcher.html" class="sidebar-item" data-target="trendwatcher">Trendwatcher</a>
+        <a href="analyse.html" class="sidebar-item" data-target="analyse">Analyse</a>
+        <a href="test-doelgroep/index.html" class="sidebar-item" data-target="test-doelgroep">Test doelgroep</a>
+        <a href="kennis-hub.html" class="sidebar-item" data-target="kennis-hub">Kennis hub</a>
+        <a href="todos.html" class="sidebar-item" data-target="todos">To do's</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <a onclick="history.back()" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--text-muted); text-decoration:none; cursor:pointer; margin-bottom:16px;">← Terug</a>
+      <h1 class="page-title">Partner toevoegen</h1>
+      <p class="page-subtitle" id="project-label"></p>
+
+      <div class="form-card" style="margin-top:24px;">
+        <label class="form-label" for="partner-naam">Naam partner</label>
+        <input class="form-input" id="partner-naam" type="text" />
+
+        <label class="form-label" for="partner-rol">Rol</label>
+        <input class="form-input" id="partner-rol" type="text" />
+
+        <label class="form-label" for="partner-contact">Contactpersoon (optioneel)</label>
+        <input class="form-input" id="partner-contact" type="text" />
+
+        <label class="form-label" for="partner-email">E-mail (optioneel)</label>
+        <input class="form-input" id="partner-email" type="email" style="margin-bottom:28px;" />
+
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="slaanOp()">
+          Partner toevoegen →
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/nav.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const project = params.get('project') || '';
+
+    if (project) {
+      document.getElementById('project-label').textContent = 'Voor: ' + project;
+    }
+
+    function slaanOp() {
+      const naam = document.getElementById('partner-naam').value.trim();
+      const rol = document.getElementById('partner-rol').value.trim();
+      const contact = document.getElementById('partner-contact').value.trim();
+      const email = document.getElementById('partner-email').value.trim();
+
+      if (!naam) {
+        document.getElementById('partner-naam').focus();
+        return;
+      }
+
+      const sleutel = 'partners_' + project;
+      const partners = JSON.parse(localStorage.getItem(sleutel) || '[]');
+      partners.push({ naam, rol, contact, email });
+      localStorage.setItem(sleutel, JSON.stringify(partners));
+
+      history.back();
+    }
+
+    ['partner-naam','partner-rol','partner-contact','partner-email'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', e => {
+        if (e.key === 'Enter') slaanOp();
+      });
+    });
+  </script>
+</body>
+</html>
